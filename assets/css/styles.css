@@ -96,7 +96,7 @@ body.dark-theme{
 }
 
 .change-theme:hover{
-  colorL: var(--first-color);
+  color: var(--first-color);
 }
 
 
@@ -144,7 +144,6 @@ img {
 
 .section__title {
   font-size: var(--h1-font-size);
-  /* color: var(--title-color); */ /*  TODO: not used at 13:44 */
 }
 
 .section__subtitle {
@@ -157,16 +156,6 @@ img {
 .section__subtitle {
   text-align: center;
 }
-
-/* .about__img,
-.about__data,
-.skills__container,
-.qualification__container,
-.services__container,
-.portfolio__container,
-.contact__container {
-  text-align: center;
-} */
 
 
 /*==================== LAYOUT ====================*/
@@ -451,16 +440,24 @@ img {
   margin-bottom: var(--mb-2-5);
 }
 
-.about__info{
-  display: flex;
-  justify-content: space-evenly;
+.about__info {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
   margin-bottom: var(--mb-2-5);
 }
 
-.about__info-title{
-  font-size: var(--h2-font-size);
+.about__info-icon {
+  font-size: 2rem;
+  color: var(--first-color);
+  display: block;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.about__info-title {
+  font-size: 1rem;
   font-weight: var(--font-semi-bold);
-  /* color: var(--font-semi-bold); */
   color: var(--title-color);
 }
 
@@ -721,33 +718,99 @@ img {
   visibility: visible;
 }
 
-/*==================== PORTFOLIO ====================*/
-.portfolio__container{
+/*==================== FEATURED PROJECTS ====================*/
+
+.portfolio__container {
   overflow: initial;
   display: flex;
-}
-
-.portfolio__content{
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
   padding: 0 1.5rem;
+  box-sizing: border-box;
 }
 
-.portfolio__img{
-  width: 265px;
-  border-radius: .5rem;
+.portfolio__content {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+  padding: 2rem 0;
+  box-sizing: border-box;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+.portfolio__content:last-child {
+  border-bottom: none;
+}
+
+.portfolio__img {
+  width: 100%;
+  max-width: 320px;
+  height: 220px;
+  object-fit: contain;
+  border-radius: 0.75rem;
   justify-self: center;
 }
 
-.portfolio__title{
+.portfolio__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 320px;
+  height: 220px;
+  background-color: rgba(84, 149, 217, 0.1);
+  border-radius: 0.75rem;
+  justify-self: center;
+}
+
+.portfolio__placeholder i {
+  font-size: 5rem;
+  color: var(--first-color);
+}
+
+.portfolio__data {
+  width: 100%;
+  min-width: 0;
+}
+
+.portfolio__status {
+  display: inline-block;
+  font-size: var(--small-font-size);
+  font-weight: 500;
+  color: var(--first-color);
+  background-color: rgba(84, 149, 217, 0.1);
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.portfolio__title {
   font-size: var(--h3-font-size);
   margin-bottom: var(--mb-0-5);
 }
 
-.portfolio__description{
+.portfolio__description {
+  line-height: 1.7;
   margin-bottom: var(--mb-0-75);
 }
 
-.portfolio__button:hover .button__icon{
-  transform: translateX(.25rem);
+.portfolio__technologies {
+  font-size: var(--small-font-size);
+  font-weight: 500;
+  color: var(--first-color);
+  line-height: 1.6;
+}
+
+.portfolio__button {
+  margin-top: 1rem;
+}
+
+.portfolio__button:hover .button__icon {
+  transform: translateX(0.25rem);
 }
 
 .swiper-button-prev::after,
@@ -1079,7 +1142,6 @@ left: -.5rem;
 
   /* .about__container, */
   .skills__container,
-  .portfolio__content,
   .project__container,
   .contact__container, /* TODO: 2:21:00 Not working */
   .footer__container{ 
@@ -1180,9 +1242,7 @@ left: -.5rem;
   .about__description{
     text-align: initial;
   }
-  .about__info{
-    justify-content: space-between;
-  }
+ 
   about__buttons{
     justify-content: initial;
   }
@@ -1212,12 +1272,17 @@ left: -.5rem;
     width: 450px;
   }
 
-  .portfolio__img{
-    width: 320px;
-  }
-  .portfolio__content{
-    align-items: center;
-  }
+  .portfolio__content {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.portfolio__img,
+.portfolio__placeholder {
+  max-width: 320px;
+  height: 220px;
+}
 
   .project{
     text-align: initial;
@@ -1263,7 +1328,6 @@ left: -.5rem;
   }
   
     .skills__container,
-    .portfolio__content,
     .project__container,
     .contact__container,
     .footer__container {
